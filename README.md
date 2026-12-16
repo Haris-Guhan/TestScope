@@ -1,14 +1,17 @@
-# TestScope Documentation
+# TestScope Datasets
 
-This folder contains the approved architecture figure for the TestScope research toolkit.
+The actual CSV datasets are already stored in the repository's canonical folders. They are intentionally not copied here again, to avoid duplicate files and uncertainty about which copy is authoritative.
 
-## Approved block diagram
+## Dataset locations
 
-- `figures/TestScope_Block_Diagram.png` — image for GitHub preview and embedding in documents.
-- `figures/TestScope_Block_Diagram.pdf` — print-friendly version.
+| Repository path | Contents |
+|---|---|
+| `data/` | Earlier exploratory per-circuit and consolidated ISCAS-85 fault datasets. |
+| `data_final/` | Final per-circuit and consolidated ISCAS-85 fault datasets used for the reported analysis. |
+| `examples/` | Small illustrative feature/fault CSVs for the full adder, c17, and c432 examples. |
+| `results/`, `results_decisions/`, `results_final/`, `results_final_impl/`, `results_final_scoap/`, `results_implications/` | Experiment-specific statistical summaries and model outputs. |
+| `results_heldout/` | Held-out circuit sample datasets and summary. |
+| `results_verification/` | Independent Atalanta comparison output. |
+| `heatmaps/` | Line-level SCOAP/observability values used for heat-map visualisation. |
 
-The figure supplied by the project team as `testscope_blockdiagram.pptx` is the selected block diagram. Older/alternative diagrams are intentionally not included here. The editable PowerPoint source is retained separately and is not required to use the repository.
-
-For the implementation walkthrough, experimental findings, verification approach, and confirmatory protocol, see the Markdown files at the repository root: `DEMO.md`, `RESULTS.md`, `VERIFICATION.md`, and `PREREGISTRATION.md`.
-
-The academic project report and presentation decks are intentionally excluded from this software repository.
+See `DATA_DICTIONARY.md` for the main CSV fields.
