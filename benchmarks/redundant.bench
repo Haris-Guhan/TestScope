@@ -1,0 +1,9 @@
+# y = a + a*b  (== a): a1/sa0 and several related faults are redundant
+INPUT(a)
+INPUT(b)
+INPUT(c)
+OUTPUT(y)
+OUTPUT(z)
+a1 = AND(a, b)
+y = OR(a, a1)
+z = NAND(y, c)

@@ -1,0 +1,11 @@
+# full adder: exercises XOR/OR handling
+INPUT(a)
+INPUT(b)
+INPUT(cin)
+OUTPUT(sum)
+OUTPUT(cout)
+x1 = XOR(a, b)
+sum = XOR(x1, cin)
+a1 = AND(a, b)
+a2 = AND(x1, cin)
+cout = OR(a1, a2)
