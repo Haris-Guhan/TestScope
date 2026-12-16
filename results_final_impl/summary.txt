@@ -1,0 +1,155 @@
+
+=== detected | heuristic=first | target=implications | primary composite=RankBlend ===
+circuits used: 10
+
+Spearman rho vs PODEM implications (leave-one-benchmark-out for fitted methods)
+circuit          n      SCOAP        COP    RankAvg  RankBlend   HybridAO   HybridOA    MaxRank    GeoRank        OLS      Logit  alpha*   RankBlend 95% CI
+c1355         1526      0.211      0.548      0.340      0.211      0.571      0.152      0.341      0.350      0.512      0.560    1.00   [0.145, 0.271]
+c1908         1863      0.522      0.627      0.630      0.522      0.602      0.431      0.601      0.630      0.558      0.640    1.00   [0.487, 0.558]
+c2670         2630      0.770      0.672      0.776      0.770      0.706      0.744      0.755      0.773      0.774      0.774    1.00   [0.748, 0.788]
+c3540         3221      0.271     -0.064      0.119      0.271      0.047      0.188      0.102      0.136      0.289      0.143    1.00   [0.235, 0.302]
+c432           518      0.419      0.350      0.438      0.419      0.424      0.246      0.427      0.420      0.474      0.508    1.00   [0.330, 0.505]
+c499           750      0.777      0.651      0.666      0.670      0.441      0.712      0.658      0.664      0.690      0.557    0.75   [0.625, 0.709]
+c5315         5291      0.701      0.553      0.668      0.701      0.625      0.640      0.606      0.674      0.699      0.688    1.00   [0.685, 0.716]
+c6288         7696      0.448      0.109      0.347      0.448      0.182      0.404      0.324      0.339      0.421      0.398    1.00   [0.428, 0.467]
+c7552         7378      0.401      0.372      0.393      0.401      0.294      0.403      0.376      0.398      0.371      0.358    1.00   [0.378, 0.426]
+c880           942      0.430      0.243      0.365      0.430      0.203      0.467      0.301      0.399      0.369      0.345    1.00   [0.371, 0.486]
+MEAN                    0.495      0.406      0.474      0.484      0.409      0.439      0.449      0.478      0.516      0.497
+
+Kendall tau-b (mean over circuits): SCOAP 0.360  COP 0.285  RankAvg 0.339  RankBlend 0.345  HybridAO 0.291  HybridOA 0.311  MaxRank 0.320  GeoRank 0.341  OLS 0.372  Logit 0.357
+
+RankBlend vs best single measure: composite wins on 0/10 circuits (beats SCOAP on 0, beats COP on 8)
+  Wilcoxon RankBlend vs SCOAP: mean delta rho = -0.011, p = 1.0000 (n=10 circuits)   per-circuit bootstrap: composite better in 0% of resamples (avg)
+  Wilcoxon RankBlend vs COP: mean delta rho = +0.078, p = 0.1934 (n=10 circuits)   per-circuit bootstrap: composite better in 79% of resamples (avg)
+
+Per-circuit paired bootstrap, delta rho = rho(RankBlend) - rho(.), 95% CI:
+  c1355       vs SCOAP [+0.000, +0.000]   vs COP [-0.386, -0.299]
+  c1908       vs SCOAP [+0.000, +0.000]   vs COP [-0.133, -0.077]
+  c2670       vs SCOAP [+0.000, +0.000]   vs COP [+0.072, +0.119]
+  c3540       vs SCOAP [+0.000, +0.000]   vs COP [+0.297, +0.376]
+  c432        vs SCOAP [+0.000, +0.000]   vs COP [-0.016, +0.160]
+  c499        vs SCOAP [-0.134, -0.086]   vs COP [+0.009, +0.031]
+  c5315       vs SCOAP [+0.000, +0.000]   vs COP [+0.134, +0.165]
+  c6288       vs SCOAP [+0.000, +0.000]   vs COP [+0.312, +0.363]
+  c7552       vs SCOAP [+0.000, +0.000]   vs COP [+0.013, +0.044]
+  c880        vs SCOAP [+0.000, +0.000]   vs COP [+0.124, +0.242]
+
+Significance of every fitted method vs the single measures: Spearman rho (Wilcoxon signed-rank across circuits;
+Holm-corrected over all comparisons; BestSingle(LOO) picks SCOAP or COP using the other circuits only)
+  method    vs                  mean drho  better in  Wilcoxon p   Holm p
+  RankAvg   SCOAP                  -0.021       4/10      0.4922   1.0000
+  RankAvg   COP                    +0.068       9/10      0.0645   1.0000
+  RankAvg   BestSingle(LOO)        -0.021       4/10      0.4922   1.0000
+  RankBlend SCOAP                  -0.011       0/10      1.0000   1.0000
+  RankBlend COP                    +0.078       8/10      0.1934   1.0000
+  RankBlend BestSingle(LOO)        -0.011       0/10      1.0000   1.0000
+  HybridAO  SCOAP                  -0.086       3/10      0.2324   1.0000
+  HybridAO  COP                    +0.003       6/10      0.7695   1.0000
+  HybridAO  BestSingle(LOO)        -0.086       3/10      0.2324   1.0000
+  HybridOA  SCOAP                  -0.056       2/10      0.0137   0.3281
+  HybridOA  COP                    +0.033       7/10      0.5566   1.0000
+  HybridOA  BestSingle(LOO)        -0.056       2/10      0.0137   0.3281
+  MaxRank   SCOAP                  -0.046       3/10      0.1934   1.0000
+  MaxRank   COP                    +0.043       8/10      0.1309   1.0000
+  MaxRank   BestSingle(LOO)        -0.046       3/10      0.1934   1.0000
+  GeoRank   SCOAP                  -0.017       4/10      0.4316   1.0000
+  GeoRank   COP                    +0.072       9/10      0.0488   0.9766
+  GeoRank   BestSingle(LOO)        -0.017       4/10      0.4316   1.0000
+  OLS       SCOAP                  +0.021       5/10      1.0000   1.0000
+  OLS       COP                    +0.110       7/10      0.0371   0.8164
+  OLS       BestSingle(LOO)        +0.021       5/10      1.0000   1.0000
+  Logit     SCOAP                  +0.002       4/10      0.7695   1.0000
+  Logit     COP                    +0.091       8/10      0.0371   0.8164
+  Logit     BestSingle(LOO)        +0.002       4/10      0.7695   1.0000
+
+Hard-fault classification (hard = top 10% of implications within circuit); mean over circuits with >=10 hard & non-hard faults
+             auc  prec@k  capture@20%
+method                               
+SCOAP      0.674   0.190        0.370
+COP        0.656   0.148        0.321
+RankAvg    0.679   0.198        0.365
+RankBlend  0.674   0.185        0.367
+HybridAO   0.684   0.249        0.416
+HybridOA   0.628   0.139        0.286
+MaxRank    0.663   0.157        0.319
+GeoRank    0.677   0.192        0.373
+OLS        0.709   0.232        0.448
+Logit      0.698   0.225        0.414
+(circuits included: 10; precision@k uses k = number of hard faults)
+
+Significance on hard-fault ROC-AUC (Wilcoxon across circuits, Holm-corrected):
+  method    vs                  mean dAUC  better in  Wilcoxon p   Holm p
+  RankAvg   SCOAP                  +0.005       6/10      0.6250   1.0000
+  RankAvg   COP                    +0.023       7/10      0.2754   1.0000
+  RankAvg   BestSingle(LOO)        +0.047       8/10      0.0273   0.6289
+  RankBlend SCOAP                  -0.001       0/10      1.0000   1.0000
+  RankBlend COP                    +0.017       6/10      0.6250   1.0000
+  RankBlend BestSingle(LOO)        +0.041       2/10      0.5000   1.0000
+  HybridAO  SCOAP                  +0.010       4/10      0.8457   1.0000
+  HybridAO  COP                    +0.028       5/10      0.4922   1.0000
+  HybridAO  BestSingle(LOO)        +0.052       6/10      0.1934   1.0000
+  HybridOA  SCOAP                  -0.046       3/10      0.0645   1.0000
+  HybridOA  COP                    -0.028       5/10      0.6953   1.0000
+  HybridOA  BestSingle(LOO)        -0.004       5/10      0.9219   1.0000
+  MaxRank   SCOAP                  -0.012       3/10      0.4316   1.0000
+  MaxRank   COP                    +0.006       5/10      0.8457   1.0000
+  MaxRank   BestSingle(LOO)        +0.030       5/10      0.4922   1.0000
+  GeoRank   SCOAP                  +0.003       6/10      0.6953   1.0000
+  GeoRank   COP                    +0.021       7/10      0.3223   1.0000
+  GeoRank   BestSingle(LOO)        +0.045       8/10      0.0195   0.4688
+  OLS       SCOAP                  +0.034       7/10      0.1055   1.0000
+  OLS       COP                    +0.052       5/10      0.5566   1.0000
+  OLS       BestSingle(LOO)        +0.076       7/10      0.0840   1.0000
+  Logit     SCOAP                  +0.024       6/10      0.3750   1.0000
+  Logit     COP                    +0.042       6/10      0.4922   1.0000
+  Logit     BestSingle(LOO)        +0.066       7/10      0.1309   1.0000
+  (n = 10 circuits: the smallest possible two-sided Wilcoxon p is 0.0020 before correction)
+
+Cluster bootstrap (circuits, then faults; B=300) of mean delta-AUC; 'better-of' = max(SCOAP, COP) in the same resample (conservative):
+  method    vs           mean dAUC              95% CI   P(d>0)
+  RankAvg   SCOAP           +0.006   [-0.026, +0.040]     0.63
+  RankAvg   COP             +0.020   [-0.021, +0.062]     0.83
+  RankAvg   better-of       -0.003   [-0.029, +0.016]     0.47
+  RankBlend SCOAP           -0.001   [-0.004, +0.002]     0.21
+  RankBlend COP             +0.013   [-0.060, +0.085]     0.61
+  RankBlend better-of       -0.010   [-0.060, +0.001]     0.11
+  HybridAO  SCOAP           +0.013   [-0.048, +0.082]     0.65
+  HybridAO  COP             +0.026   [-0.022, +0.075]     0.83
+  HybridAO  better-of       +0.004   [-0.049, +0.057]     0.57
+  HybridOA  SCOAP           -0.045   [-0.088, -0.008]     0.00
+  HybridOA  COP             -0.032   [-0.109, +0.035]     0.22
+  HybridOA  better-of       -0.055   [-0.110, -0.015]     0.00
+  MaxRank   SCOAP           -0.010   [-0.047, +0.034]     0.32
+  MaxRank   COP             +0.004   [-0.031, +0.048]     0.56
+  MaxRank   better-of       -0.019   [-0.047, +0.006]     0.09
+  GeoRank   SCOAP           +0.005   [-0.030, +0.038]     0.60
+  GeoRank   COP             +0.018   [-0.024, +0.060]     0.81
+  GeoRank   better-of       -0.004   [-0.031, +0.016]     0.41
+  OLS       SCOAP           +0.035   [-0.002, +0.070]     0.95
+  OLS       COP             +0.049   [-0.024, +0.124]     0.86
+  OLS       better-of       +0.026   [-0.024, +0.066]     0.83
+  Logit     SCOAP           +0.026   [-0.022, +0.071]     0.87
+  Logit     COP             +0.040   [-0.017, +0.105]     0.87
+  Logit     better-of       +0.017   [-0.022, +0.060]     0.76
+
+Mean fitted blend weight on the first-named component across folds: RankBlend 0.98, HybridAO 0.34, HybridOA 0.22  (RankBlend: SCOAP; HybridAO: SCOAP activation; HybridOA: COP activation)
+
+LEADERBOARD (8 composites, all specified before this run; 'best' = BestSingle(LOO); Holm over all comparisons):
+           mean rho  rho Holm p vs best rho better in  mean AUC  AUC Holm p vs best AUC better in
+method                                                                                           
+SCOAP         0.495                 NaN           NaN     0.674                 NaN           NaN
+COP           0.406                 NaN           NaN     0.656                 NaN           NaN
+RankAvg       0.474               1.000          4/10     0.679               0.629          8/10
+RankBlend     0.484               1.000          0/10     0.674               1.000          2/10
+HybridAO      0.409               1.000          3/10     0.684               1.000          6/10
+HybridOA      0.439               0.328          2/10     0.628               1.000          5/10
+MaxRank       0.449               1.000          3/10     0.663               1.000          5/10
+GeoRank       0.478               1.000          4/10     0.677               0.469          8/10
+OLS           0.516               1.000          5/10     0.709               1.000          7/10
+Logit         0.497               1.000          4/10     0.698               1.000          7/10
+
+Sensitivity: mean Spearman rho by fault subset
+method                          SCOAP    COP  RankBlend
+detected                        0.495  0.406      0.484
+detected+redundant              0.494  0.407      0.483
+all (aborted counted at limit)  0.494  0.405      0.484

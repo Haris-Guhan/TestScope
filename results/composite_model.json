@@ -1,0 +1,75 @@
+{
+  "description": "Composite testability index models fitted on ALL listed circuits (final deployable fit; use leave-one-benchmark-out numbers from analyze.py for performance claims).",
+  "heuristic": "first",
+  "subset": "detected",
+  "circuits": [
+    "c1355",
+    "c1908",
+    "c2670",
+    "c3540",
+    "c432",
+    "c499",
+    "c5315",
+    "c6288",
+    "c7552",
+    "c880"
+  ],
+  "caps": {
+    "cop_diff": 60.0,
+    "scoap_diff": 1000000.0
+  },
+  "rank_blend": {
+    "alpha": 0.25,
+    "formula": "alpha*pct_rank(log1p(scoap_diff)) + (1-alpha)*pct_rank(cop_diff), percentile ranks computed within the circuit being analysed",
+    "mean_spearman_by_alpha": {
+      "0.0": 0.1393,
+      "0.05": 0.14,
+      "0.1": 0.1398,
+      "0.15": 0.1387,
+      "0.2": 0.1403,
+      "0.25": 0.1427,
+      "0.3": 0.142,
+      "0.35": 0.141,
+      "0.4": 0.1414,
+      "0.45": 0.1416,
+      "0.5": 0.1374,
+      "0.55": 0.1353,
+      "0.6": 0.1308,
+      "0.65": 0.1282,
+      "0.7": 0.1255,
+      "0.75": 0.1219,
+      "0.8": 0.1184,
+      "0.85": 0.1152,
+      "0.9": 0.1124,
+      "0.95": 0.1093,
+      "1.0": 0.11
+    }
+  },
+  "ols": {
+    "features": [
+      "x_cca",
+      "x_co",
+      "x_cact",
+      "x_cobs"
+    ],
+    "mean": [
+      2.43983155585608,
+      4.621787430747357,
+      1.3975243640010844,
+      3.2214046184680556
+    ],
+    "std": [
+      1.2025738536418031,
+      1.5069057766415068,
+      1.4087391141319725,
+      3.08055183369103
+    ],
+    "intercept": 0.2135913712613648,
+    "coef": [
+      0.09138265074842149,
+      0.04405806049090836,
+      -0.02097757722346458,
+      0.03628234343214252
+    ]
+  }
+}

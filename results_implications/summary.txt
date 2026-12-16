@@ -1,0 +1,89 @@
+
+=== detected | heuristic=first | target=implications | primary composite=RankBlend ===
+circuits used: 10
+
+Spearman rho vs PODEM implications (leave-one-benchmark-out for fitted methods)
+circuit          n      SCOAP        COP    RankAvg  RankBlend        OLS  alpha*   RankBlend 95% CI
+c1355         1526      0.211      0.548      0.340      0.211      0.506    1.00   [0.145, 0.271]
+c1908         1862      0.521      0.626      0.629      0.521      0.556    1.00   [0.484, 0.551]
+c2670         2630      0.770      0.672      0.776      0.770      0.778    1.00   [0.748, 0.788]
+c3540         3179      0.255     -0.067      0.108      0.255      0.269    1.00   [0.221, 0.288]
+c432           505      0.396      0.336      0.415      0.396      0.443    1.00   [0.309, 0.487]
+c499           750      0.777      0.651      0.666      0.670      0.694    0.80   [0.625, 0.709]
+c5315         5291      0.701      0.553      0.668      0.701      0.697    1.00   [0.685, 0.716]
+c6288         7696      0.448      0.109      0.347      0.448      0.430    1.00   [0.428, 0.467]
+c7552         7378      0.401      0.372      0.393      0.401      0.381    1.00   [0.378, 0.426]
+c880           942      0.430      0.243      0.365      0.430      0.377    1.00   [0.371, 0.486]
+MEAN                    0.491      0.404      0.471      0.480      0.513
+
+Kendall tau-b (mean over circuits): SCOAP 0.358  COP 0.284  RankAvg 0.336  RankBlend 0.343  OLS 0.370
+
+RankBlend vs best single measure: composite wins on 0/10 circuits (beats SCOAP on 0, beats COP on 8)
+  Wilcoxon RankBlend vs SCOAP: mean delta rho = -0.011, p = 1.0000 (n=10 circuits)   per-circuit bootstrap: composite better in 0% of resamples (avg)
+  Wilcoxon RankBlend vs COP: mean delta rho = +0.076, p = 0.1934 (n=10 circuits)   per-circuit bootstrap: composite better in 79% of resamples (avg)
+
+Per-circuit paired bootstrap, delta rho = rho(RankBlend) - rho(.), 95% CI:
+  c1355       vs SCOAP [+0.000, +0.000]   vs COP [-0.386, -0.299]
+  c1908       vs SCOAP [+0.000, +0.000]   vs COP [-0.135, -0.082]
+  c2670       vs SCOAP [+0.000, +0.000]   vs COP [+0.072, +0.119]
+  c3540       vs SCOAP [+0.000, +0.000]   vs COP [+0.279, +0.360]
+  c432        vs SCOAP [+0.000, +0.000]   vs COP [-0.029, +0.161]
+  c499        vs SCOAP [-0.134, -0.086]   vs COP [+0.009, +0.031]
+  c5315       vs SCOAP [+0.000, +0.000]   vs COP [+0.134, +0.165]
+  c6288       vs SCOAP [+0.000, +0.000]   vs COP [+0.312, +0.363]
+  c7552       vs SCOAP [+0.000, +0.000]   vs COP [+0.013, +0.044]
+  c880        vs SCOAP [+0.000, +0.000]   vs COP [+0.124, +0.242]
+
+Significance of every fitted method vs the single measures: Spearman rho (Wilcoxon signed-rank across circuits;
+Holm-corrected over all comparisons; BestSingle(LOO) picks SCOAP or COP using the other circuits only)
+  method    vs                  mean drho  better in  Wilcoxon p   Holm p
+  RankAvg   SCOAP                  -0.020       4/10      0.4922   1.0000
+  RankAvg   COP                    +0.066       9/10      0.0645   0.5156
+  RankAvg   BestSingle(LOO)        -0.020       4/10      0.4922   1.0000
+  RankBlend SCOAP                  -0.011       0/10      1.0000   1.0000
+  RankBlend COP                    +0.076       8/10      0.1934   1.0000
+  RankBlend BestSingle(LOO)        -0.011       0/10      1.0000   1.0000
+  OLS       SCOAP                  +0.022       5/10      1.0000   1.0000
+  OLS       COP                    +0.109       8/10      0.0273   0.2461
+  OLS       BestSingle(LOO)        +0.022       5/10      1.0000   1.0000
+
+Hard-fault classification (hard = top 10% of implications within circuit); mean over circuits with >=10 hard & non-hard faults
+             auc  prec@k  capture@20%
+method                               
+SCOAP      0.663   0.187        0.359
+COP        0.657   0.154        0.325
+RankAvg    0.672   0.193        0.364
+RankBlend  0.663   0.182        0.357
+OLS        0.697   0.221        0.428
+(circuits included: 10; precision@k uses k = number of hard faults)
+
+Significance on hard-fault ROC-AUC (Wilcoxon across circuits, Holm-corrected):
+  method    vs                  mean dAUC  better in  Wilcoxon p   Holm p
+  RankAvg   SCOAP                  +0.009       6/10      0.6250   1.0000
+  RankAvg   COP                    +0.016       6/10      0.4922   1.0000
+  RankAvg   BestSingle(LOO)        +0.048       8/10      0.0273   0.2461
+  RankBlend SCOAP                  -0.001       0/10      1.0000   1.0000
+  RankBlend COP                    +0.006       5/10      1.0000   1.0000
+  RankBlend BestSingle(LOO)        +0.039       2/10      0.5000   1.0000
+  OLS       SCOAP                  +0.034       8/10      0.0840   0.5879
+  OLS       COP                    +0.040       5/10      0.7695   1.0000
+  OLS       BestSingle(LOO)        +0.073       8/10      0.0645   0.5156
+  (n = 10 circuits: the smallest possible two-sided Wilcoxon p is 0.0020 before correction)
+
+Cluster bootstrap (circuits, then faults; B=300) of mean delta-AUC; 'better-of' = max(SCOAP, COP) in the same resample (conservative):
+  method    vs           mean dAUC              95% CI   P(d>0)
+  RankAvg   SCOAP           +0.009   [-0.030, +0.042]     0.70
+  RankAvg   COP             +0.015   [-0.029, +0.060]     0.74
+  RankAvg   better-of       -0.004   [-0.034, +0.014]     0.44
+  RankBlend SCOAP           -0.001   [-0.004, +0.002]     0.20
+  RankBlend COP             +0.005   [-0.070, +0.089]     0.54
+  RankBlend better-of       -0.014   [-0.070, +0.001]     0.10
+  OLS       SCOAP           +0.033   [-0.001, +0.064]     0.97
+  OLS       COP             +0.039   [-0.033, +0.123]     0.84
+  OLS       better-of       +0.020   [-0.033, +0.057]     0.81
+
+Sensitivity: mean Spearman rho by fault subset
+method                          SCOAP    COP  RankBlend
+detected                        0.491  0.404      0.480
+detected+redundant              0.490  0.404      0.479
+all (aborted counted at limit)  0.494  0.405      0.484

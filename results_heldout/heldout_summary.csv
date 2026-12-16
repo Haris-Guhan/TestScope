@@ -1,0 +1,4 @@
+circuit,gates,collapsed,sampled,detected,redundant,aborted,hard,zero_bt_share,rho_SCOAP,auc_SCOAP,prec@k_SCOAP,cap20_SCOAP,rho_COP,auc_COP,prec@k_COP,cap20_COP,rho_RankBlend,auc_RankBlend,prec@k_RankBlend,cap20_RankBlend,rho_OLS,auc_OLS,prec@k_OLS,cap20_OLS,dAUC_OLS_vs_better_of,dAUC_CI95,P(d>0)
+s9234tc,5825,6997,3000,2810,171,19,216,0.758,0.418,0.897,0.681,0.708,0.391,0.889,0.616,0.755,0.417,0.903,0.681,0.75,0.406,0.891,0.463,0.769,-0.007,"[-0.021, +0.008]",0.179
+s13207tc,8620,10193,3000,2913,87,0,9,0.917,0.278,,,,0.221,,,,0.255,,,,0.227,,,,,,
+s15850tc,10369,11943,3000,2877,116,7,22,0.853,0.424,0.72,0.0,0.227,0.342,0.635,0.0,0.318,0.4,0.683,0.0,0.364,0.339,0.694,0.045,0.364,-0.031,"[-0.147, +0.063]",0.289
